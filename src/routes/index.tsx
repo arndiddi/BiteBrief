@@ -1,23 +1,37 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { zodValidator, fallback } from "@tanstack/zod-adapter";
+import { useEffect } from "react";
+import { z } from "zod";
+import { Shell } from "@/components/bb/Shell";
+import { ExampleChips, SearchForm, SearchResults } from "@/components/bb/Search";
+import { rememberQuery } from "@/lib/off";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  validateSearch: zodValidator(z.object({ q: fallback(z.string(), "").optional() })),
+  head: () => ({
+    meta: [
+      { title: "BiteBrief | Food labels, in plain English" },
+      { name: "description", content: "Search packaged foods and read their nutrition and ingredients explained in plain English." },
+      { property: "og:title", content: "BiteBrief | Food labels, in plain English" },
+      { property: "og:description", content: "Search packaged foods and read their nutrition and ingredients explained in plain English." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: SearchPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function SearchPage() {
+  const { q = "" } = Route.useSearch();
+  const navigate = useNavigate({ from: "/" });
+  const run = (query: string) => navigate({ search: { q: query } });
+  useEffect(() => {
+    if (q) rememberQuery(q);
+  }, [q]);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <Shell tagline>
+      <SearchForm initial={q} onSubmit={run} />
+      {q ? <SearchResults query={q} /> : <ExampleChips onPick={run} />}
+    </Shell>
   );
 }
