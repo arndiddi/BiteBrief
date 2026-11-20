@@ -1,6 +1,7 @@
 export type SearchHit = {
   code: string;
   product_name?: string;
+  product_name_en?: string;
   brands?: string;
   quantity?: string;
   image_front_small_url?: string;
@@ -8,6 +9,7 @@ export type SearchHit = {
 export type Product = {
   code: string;
   product_name?: string;
+  product_name_en?: string;
   brands?: string;
   quantity?: string;
   image_front_url?: string;
@@ -60,10 +62,11 @@ async function getJson(url: string) {
 
 export async function searchProducts(query: string): Promise<SearchHit[]> {
   const q = query.trim().toLowerCase();
-  const key = `bb:search:${q}`;
+  const key = `bb:v2:search:${q}`;
   const cached = readCache<SearchHit[]>(key);
   if (cached) return cached;
-  const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&fields=code,product_name,brands,quantity,image_front_small_url`;
+  // The us. host returns only products sold in the United States; lc=en asks for English text.
+  const url = `https://us.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&lc=en&page_size=20&fields=code,product_name,product_name_en,brands,quantity,image_front_small_url`;
   const data = await getJson(url);
   const hits: SearchHit[] = (data.products ?? []).filter((p: SearchHit) => p.code);
   writeCache(key, hits);
@@ -71,10 +74,10 @@ export async function searchProducts(query: string): Promise<SearchHit[]> {
 }
 
 export async function getProduct(barcode: string): Promise<Product> {
-  const key = `bb:product:${barcode}`;
+  const key = `bb:v2:product:${barcode}`;
   const cached = readCache<Product>(key);
   if (cached) return cached;
-  const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}.json?fields=code,product_name,brands,quantity,image_front_url,serving_size,serving_quantity,nutriments,ingredients_text_en,ingredients_text,allergens_tags`;
+  const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}.json?fields=code,product_name,product_name_en,brands,quantity,image_front_url,serving_size,serving_quantity,nutriments,ingredients_text_en,ingredients_text,allergens_tags`;
   const data = await getJson(url);
   if (data.status === 0 || !data.product) throw new OffError("notfound");
   const p: Product = { ...data.product, code: data.product.code ?? barcode };
@@ -82,8 +85,14 @@ export async function getProduct(barcode: string): Promise<Product> {
   return p;
 }
 
+/** English ingredients only. Other languages are never shown. */
 export function ingredientsOf(p: Product) {
-  return p.ingredients_text_en?.trim() || p.ingredients_text?.trim() || "";
+  return p.ingredients_text_en?.trim() || "";
+}
+
+/** English product name when the source has one, otherwise the main name. */
+export function nameOf(p: { product_name?: string; product_name_en?: string }) {
+  return p.product_name_en?.trim() || p.product_name?.trim() || "";
 }
 
 export function rememberQuery(q: string) {

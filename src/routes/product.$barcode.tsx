@@ -7,7 +7,7 @@ import { useProduct } from "@/hooks/use-product";
 import { NutritionTable } from "@/components/bb/NutritionTable";
 import { Missing, Segmented, Shell, StateBox, Thumb } from "@/components/bb/Shell";
 import { basisLabel, hasAnyNutrition, type Basis } from "@/lib/nutrition";
-import { OffError, type Product } from "@/lib/off";
+import { nameOf, OffError, type Product } from "@/lib/off";
 
 export const Route = createFileRoute("/product/$barcode")({
   head: ({ params }) => ({
@@ -76,8 +76,8 @@ function ProductBody({ product, barcode }: { product: Product; barcode: string }
   return (
     <div className="space-y-8">
       <section className="market-card important-card space-y-3 p-5">
-        <Thumb src={product.image_front_url} alt={product.product_name ?? "Product image"} size="lg" />
-        <h1 className="text-2xl font-bold leading-tight">{product.product_name?.trim() || <Missing>Name not available from source</Missing>}</h1>
+        <Thumb src={product.image_front_url} alt={nameOf(product) || "Product image"} size="lg" />
+        <h1 className="text-2xl font-bold leading-tight">{nameOf(product) || <Missing>Name not available from source</Missing>}</h1>
         {sub && <p className="text-muted-foreground">{sub}</p>}
         <p className="text-sm">{product.serving_size ? <>Serving size: {product.serving_size}</> : <Missing>Serving size not available from source</Missing>}</p>
         <Button asChild variant="outline" className="h-12 w-full text-base">

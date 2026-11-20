@@ -12,12 +12,12 @@ export function Ingredients({ product }: { product: Product }) {
   const segments = useMemo(() => segmentIngredients(text), [text]);
   const categories = [...new Set(segments.flatMap((s) => s.entry ? [s.entry.category] : []))];
 
-  if (!text) return <Missing>Ingredients not available from source</Missing>;
+  if (!text) return <Missing>English ingredients not available from source</Missing>;
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">
-        {categories.length ? "Tap a colored ingredient to learn what it is." : "None of these ingredients are in our glossary yet."}
-      </p>
+      {categories.length > 0 && (
+        <p className="text-sm text-muted-foreground">Tap a colored ingredient to learn what it is.</p>
+      )}
       <p className="ingredient-text">
         {segments.map((segment, index) => {
           const matched = segment.entry;
@@ -28,6 +28,9 @@ export function Ingredients({ product }: { product: Product }) {
           ) : <span key={index}>{segment.text}</span>;
         })}
       </p>
+      {categories.length === 0 && (
+        <p className="text-sm text-muted-foreground">We do not have plain English explanations for these ingredients yet.</p>
+      )}
       {categories.length > 0 && (
         <ul className="flex flex-wrap gap-2" aria-label="Ingredient categories">
           {categories.map((category) => (

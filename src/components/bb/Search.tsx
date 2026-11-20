@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { OffError, searchProducts, type SearchHit } from "@/lib/off";
+import { nameOf, OffError, searchProducts, type SearchHit } from "@/lib/off";
 import { StateBox, Thumb } from "./Shell";
 
 export const EXAMPLES = ["Cheerios", "Greek yogurt", "Protein powder"];
@@ -51,7 +51,7 @@ function HitBody({ hit }: { hit: SearchHit }) {
     <>
       <Thumb src={hit.image_front_small_url} alt="" />
       <div className="min-w-0">
-        <p className="font-semibold">{hit.product_name?.trim() || <span className="italic text-muted-foreground">Name not available from source</span>}</p>
+        <p className="font-semibold">{nameOf(hit) || <span className="italic text-muted-foreground">Name not available from source</span>}</p>
         {sub && <p className="truncate text-sm text-muted-foreground">{sub}</p>}
       </div>
     </>

@@ -11,7 +11,7 @@ import { Ingredients } from "@/components/bb/Ingredients";
 import { Segmented, Shell, Thumb } from "@/components/bb/Shell";
 import { NUTRIENTS, getNutrient, larger, comparisonBasisLabel, type Basis } from "@/lib/nutrition";
 import { useProduct } from "@/hooks/use-product";
-import type { Product } from "@/lib/off";
+import { nameOf, type Product } from "@/lib/off";
 
 export const Route = createFileRoute("/compare")({
   validateSearch: zodValidator(z.object({ a: fallback(z.string(), "").optional(), b: fallback(z.string(), "").optional() })),
@@ -123,7 +123,7 @@ function IngredientPanel({ label, product }: { label: string; product: Product }
   return <Collapsible open={open} onOpenChange={setOpen} className="market-card overflow-hidden">
     <CollapsibleTrigger asChild>
       <Button variant="ghost" className="flex w-full justify-between gap-3 whitespace-normal rounded-none p-4 text-left">
-        <span className="min-w-0">{label}: {product.product_name?.trim() || "Name not available from source"}</span>
+        <span className="min-w-0">{label}: {nameOf(product) || "Name not available from source"}</span>
         <ChevronDown aria-hidden className={`shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
       </Button>
     </CollapsibleTrigger>
@@ -145,8 +145,8 @@ function SlotCard({ label, id, product, loading, failed, onChange, onRemove }: {
     <p className="text-xs font-semibold uppercase text-muted-foreground">{label}</p>
     {!id ? <Button variant="ghost" onClick={onChange} className="flex min-h-28 whitespace-normal rounded-xl border-2 border-dashed border-border text-sm text-link">Add a product</Button> : <>
       {loading && !product ? <Skeleton className="h-28 w-full" /> : product ? <>
-        <Thumb src={product.image_front_url} alt={product.product_name || "Product image"} />
-        <p className="break-words text-sm font-semibold leading-snug">{product.product_name?.trim() || "Name not available from source"}</p>
+        <Thumb src={product.image_front_url} alt={nameOf(product) || "Product image"} />
+        <p className="break-words text-sm font-semibold leading-snug">{nameOf(product) || "Name not available from source"}</p>
         {product.brands && <p className="break-words text-xs text-muted-foreground">{product.brands}</p>}
       </> : <p className="text-sm italic text-muted-foreground">{failed ? "Could not load this product" : ""}</p>}
       <div className="mt-auto flex flex-col items-start pt-2">
