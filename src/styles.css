@@ -38,6 +38,10 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --font-sans: var(--font-body);
+  --font-heading: "Bricolage Grotesque", ui-sans-serif, sans-serif;
+  --color-overlay: var(--overlay);
+  --shadow-hard: 4px 4px 0 var(--foreground);
+  --shadow-button: 3px 3px 0 var(--foreground);
   --color-link: var(--link);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
@@ -76,79 +80,58 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
-  --radius: 0.75rem;
+:root, .dark {
+  --radius: 1.25rem;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.236 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.236 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.236 0 0);
-  --primary: oklch(0.236 0 0);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0 0);
-  --secondary-foreground: oklch(0.236 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.475 0 0);
-  --accent: oklch(0.96 0 0);
-  --accent-foreground: oklch(0.236 0 0);
-  --destructive: oklch(0.236 0 0);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.869 0 0);
-  --input: oklch(0.869 0 0);
-  --ring: oklch(0.488 0.217 264.4);
-  --link: oklch(0.488 0.217 264.4);
-  --highlight: oklch(0.925 0.033 260.6);
-  --highlight-foreground: oklch(0.379 0.146 265.5);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: oklch(0.982087945 0.014072318 74.4280966);
+  --foreground: oklch(0.245470361 0.027414559 53.7898138);
+  --card: oklch(0.999999993 0.000000037 89.8755631);
+  --card-foreground: oklch(0.245470361 0.027414559 53.7898138);
+  --popover: oklch(0.999999993 0.000000037 89.8755631);
+  --popover-foreground: oklch(0.245470361 0.027414559 53.7898138);
+  --primary: oklch(0.573182356 0.173083975 36.6944141);
+  --primary-foreground: oklch(0.999999993 0.000000037 89.8755631);
+  --secondary: oklch(0.931620069 0.048148798 67.1774603);
+  --secondary-foreground: oklch(0.245470361 0.027414559 53.7898138);
+  --muted: oklch(0.931620069 0.048148798 67.1774603);
+  --muted-foreground: oklch(0.452946771 0.045464588 50.9509897);
+  --accent: oklch(0.931620069 0.048148798 67.1774603);
+  --accent-foreground: oklch(0.245470361 0.027414559 53.7898138);
+  --destructive: oklch(0.245470361 0.027414559 53.7898138);
+  --destructive-foreground: oklch(0.999999993 0.000000037 89.8755631);
+  --border: oklch(0.860121179 0.036900768 67.3036383);
+  --input: oklch(0.245470361 0.027414559 53.7898138);
+  --ring: oklch(0.518487215 0.162572798 36.5504093);
+  --link: oklch(0.518487215 0.162572798 36.5504093);
+  --highlight: oklch(0.924999483 0.030135178 260.7111684);
+  --highlight-foreground: oklch(0.379059173 0.137761206 265.5221878);
+  --overlay: oklch(0.245470361 0.027414559 53.7898138);
+  --category-acid: oklch(0.928972445 0.043455868 57.1418556);
+  --category-acid-ink: oklch(0.380290025 0.098147433 46.2206944);
+  --category-acidity-regulator: oklch(0.952716736 0.079228105 95.9390776);
+  --category-acidity-regulator-ink: oklch(0.406359062 0.083058945 88.0939704);
+  --category-color: oklch(0.921366904 0.046322834 352.3063751);
+  --category-color-ink: oklch(0.358599450 0.126438300 355.0115871);
+  --category-emulsifier: oklch(0.938968639 0.058678181 123.1648094);
+  --category-emulsifier-ink: oklch(0.368246660 0.084128732 127.1502681);
+  --category-fiber: oklch(0.924657089 0.026755767 74.7514369);
+  --category-fiber-ink: oklch(0.345104564 0.044915352 62.7380555);
+  --category-flavor: oklch(0.931620069 0.048148798 67.1774603);
+  --category-flavor-ink: oklch(0.401929417 0.089534281 58.3267587);
+  --category-flavor-enhancer: oklch(0.907714606 0.041814005 48.2378313);
+  --category-flavor-enhancer-ink: oklch(0.345866413 0.087074674 38.1232203);
+  --category-leavening-agent: oklch(0.943261507 0.016934546 196.8698483);
+  --category-leavening-agent-ink: oklch(0.359001580 0.050026956 195.1555098);
+  --category-preservative: oklch(0.917032153 0.045273872 296.5981537);
+  --category-preservative-ink: oklch(0.359588713 0.137849691 286.2914745);
+  --category-protein: oklch(0.914218329 0.017361535 84.5884201);
+  --category-protein-ink: oklch(0.334039809 0.027894930 80.2263494);
+  --category-culture: oklch(0.938299152 0.024076977 163.1281042);
+  --category-culture-ink: oklch(0.371173949 0.062751028 157.8498905);
+  --category-sweetener: oklch(0.934134897 0.037061693 342.4966132);
+  --category-sweetener-ink: oklch(0.338809924 0.116172625 345.0372635);
+  --category-thickener: oklch(0.934807684 0.032815873 248.1786649);
+  --category-thickener-ink: oklch(0.359593553 0.091231689 252.3460760);
 }
 
 @layer base {
@@ -163,3 +146,43 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+@layer base {
+  h1, h2, h3, .wordmark { font-family: var(--font-heading); letter-spacing: 0; }
+  * { letter-spacing: 0; }
+  button, a, input { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled):active { transform: translateY(2px); box-shadow: none; }
+  table th { font-family: var(--font-body); }
+}
+.market-header { background: var(--secondary); border-bottom: 3px solid var(--foreground); }
+.market-card { background: var(--card); border: 2px solid var(--foreground); border-radius: var(--radius); transition: transform 160ms ease; }
+.important-card, .glossary-panel { box-shadow: var(--shadow-hard); }
+.primary-button { box-shadow: var(--shadow-button); }
+.market-input { background: var(--card); border: 2px solid var(--foreground); border-radius: 999px; }
+.ingredient-text { line-height: 2.8; overflow-wrap: anywhere; }
+.category-label { background: var(--category-bg, var(--secondary)); color: var(--category-ink, var(--foreground)); }
+li.category-label { border-radius: 999px; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.65rem; }
+.ingredient-pill { display: inline; min-height: 44px; padding: 12px 8px; border-radius: 12px; line-height: 1.4; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ingredient-pill:hover { filter: brightness(0.96); }
+.glossary-panel { border: 2px solid var(--foreground); border-radius: 20px; max-height: 85dvh; overflow-y: auto; }
+.glossary-panel p, .glossary-panel [data-slot="dialog-description"] { color: var(--category-ink); }
+.nutrition-table td { overflow-wrap: anywhere; }
+@media (hover: hover) { .market-card:hover { transform: translateY(-2px); } }
+@media (max-width: 767px) { .glossary-panel { border-radius: 20px 20px 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .market-card:hover, button:not(:disabled):active { transform: none; }
+}
+[data-category="Acid"] { --category-bg: var(--category-acid); --category-ink: var(--category-acid-ink); }
+[data-category="Acidity regulator"] { --category-bg: var(--category-acidity-regulator); --category-ink: var(--category-acidity-regulator-ink); }
+[data-category="Color"] { --category-bg: var(--category-color); --category-ink: var(--category-color-ink); }
+[data-category="Emulsifier"] { --category-bg: var(--category-emulsifier); --category-ink: var(--category-emulsifier-ink); }
+[data-category="Fiber"] { --category-bg: var(--category-fiber); --category-ink: var(--category-fiber-ink); }
+[data-category="Flavor"] { --category-bg: var(--category-flavor); --category-ink: var(--category-flavor-ink); }
+[data-category="Flavor enhancer"] { --category-bg: var(--category-flavor-enhancer); --category-ink: var(--category-flavor-enhancer-ink); }
+[data-category="Leavening agent"] { --category-bg: var(--category-leavening-agent); --category-ink: var(--category-leavening-agent-ink); }
+[data-category="Preservative"] { --category-bg: var(--category-preservative); --category-ink: var(--category-preservative-ink); }
+[data-category="Protein"] { --category-bg: var(--category-protein); --category-ink: var(--category-protein-ink); }
+[data-category="Culture"] { --category-bg: var(--category-culture); --category-ink: var(--category-culture-ink); }
+[data-category="Sweetener"] { --category-bg: var(--category-sweetener); --category-ink: var(--category-sweetener-ink); }
+[data-category="Thickener"] { --category-bg: var(--category-thickener); --category-ink: var(--category-thickener-ink); }

@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+
+- Keep Open Food Facts fetching in browser hooks with session caches; this app has no server data layer.
+- Share ingredient matching, category legends and glossary interaction through one Ingredients component so product and comparison views stay consistent.
+- Keep the shared product query hook outside route files so comparison does not import another page module.
+- Define visual colors and category mappings in global semantic CSS tokens so every screen uses the same theme.

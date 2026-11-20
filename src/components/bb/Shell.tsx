@@ -1,17 +1,29 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { hasPreviousPage } from "@/lib/back-navigation";
 
-export function Shell({ children, tagline = false }: { children: ReactNode; tagline?: boolean }) {
+export function Shell({ children, tagline = false, back = false }: { children: ReactNode; tagline?: boolean; back?: boolean }) {
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-[640px] flex-col px-4">
-      <header className="border-b border-border py-4">
-        <Link to="/" search={{ q: undefined }} className="inline-flex min-h-11 items-center text-2xl font-extrabold tracking-tight text-foreground">
-          BiteBrief
-        </Link>
-        {tagline && <p className="text-sm text-muted-foreground">Food labels, in plain English</p>}
+    <div className="flex min-h-screen w-full flex-col">
+      <header className="market-header">
+        <div className="mx-auto flex w-full max-w-[680px] items-center gap-3 px-5 py-5">
+          {back && <Button variant="ghost" size="icon" aria-label="Back" title="Back" onClick={() => {
+            const index: unknown = window.history.state?.__TSR_index;
+            if (hasPreviousPage(window.history.length, typeof index === "number" ? index : 0, document.referrer)) window.history.back();
+            else window.location.assign("/");
+          }}><ArrowLeft aria-hidden /></Button>}
+          <div>
+            <Link to="/" search={{ q: undefined }} className="wordmark inline-flex min-h-11 items-center text-3xl font-extrabold text-foreground">
+              <span>Bite</span><span className="text-primary">Brief</span>
+            </Link>
+            {tagline && <p className="text-sm text-muted-foreground">Food labels, in plain English</p>}
+          </div>
+        </div>
       </header>
-      <main className="flex-1 py-5">{children}</main>
-      <footer className="space-y-1 border-t border-border py-5 text-xs text-muted-foreground">
+      <main className="mx-auto w-full max-w-[680px] flex-1 px-5 py-7">{children}</main>
+      <footer className="mx-auto w-full max-w-[680px] space-y-2 border-t border-dashed border-border px-5 py-6 text-xs text-muted-foreground">
         <p>
           Data © <a className="text-link underline" href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a> contributors, available under the{" "}
           <a className="text-link underline" href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noreferrer">ODbL</a>.
@@ -49,19 +61,19 @@ export function Segmented<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex rounded-lg bg-muted p-1">
+    <div role="group" aria-label={label} className="inline-flex rounded-full bg-secondary p-1">
       {options.map((o) => (
-        <button
+        <Button
           key={o.value}
-          type="button"
+          variant="ghost"
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`min-h-11 rounded-md px-4 text-sm font-medium transition-colors ${
-            value === o.value ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+          className={`min-h-11 rounded-full px-4 text-sm font-medium transition-colors ${
+            value === o.value ? "bg-foreground text-card hover:bg-foreground hover:text-card" : "text-muted-foreground"
           }`}
         >
           {o.label}
-        </button>
+        </Button>
       ))}
     </div>
   );
@@ -69,7 +81,7 @@ export function Segmented<T extends string>({
 
 export function StateBox({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded-xl border border-border bg-muted p-5">
+    <div className="market-card p-5">
       <h2 className="text-lg font-semibold">{title}</h2>
       <div className="mt-2 space-y-3 text-sm text-muted-foreground">{children}</div>
     </div>

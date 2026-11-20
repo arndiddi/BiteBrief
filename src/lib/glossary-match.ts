@@ -33,7 +33,8 @@ export function segmentIngredients(text: string): Segment[] {
   while ((m = re.exec(text))) {
     const idx = m.slice(1).findIndex((g) => g !== undefined);
     if (m.index > last) out.push({ text: text.slice(last, m.index) });
-    out.push({ text: m[0], entry: TERMS[idx]!.entry });
+    const term = TERMS[idx];
+    out.push(term ? { text: m[0], entry: term.entry } : { text: m[0] });
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push({ text: text.slice(last) });

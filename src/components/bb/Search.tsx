@@ -25,7 +25,7 @@ export function SearchForm({ initial, onSubmit }: { initial: string; onSubmit: (
         Search packaged foods
       </label>
       <div className="flex gap-2">
-        <Input id={id} type="search" value={value} onChange={(e) => setValue(e.target.value)} placeholder="Try Cheerios or Greek yogurt" className="h-11 flex-1 text-base" aria-describedby={`${id}-help`} />
+        <Input id={id} type="search" value={value} onChange={(e) => setValue(e.target.value)} placeholder="Try Cheerios or Greek yogurt" className="market-input h-12 min-w-0 flex-1 text-base" aria-describedby={`${id}-help`} />
         <Button type="submit" className="h-11 px-5">Search</Button>
       </div>
       <p id={`${id}-help`} className="mt-2 text-xs text-muted-foreground">Press Search or Enter to look up products.</p>
@@ -37,9 +37,9 @@ export function ExampleChips({ onPick }: { onPick: (q: string) => void }) {
   return (
     <div className="mt-5 flex flex-wrap gap-2">
       {EXAMPLES.map((e) => (
-        <button key={e} type="button" onClick={() => onPick(e)} className="min-h-11 rounded-full border border-border px-4 text-sm hover:bg-muted">
+        <Button key={e} variant="outline" onClick={() => onPick(e)} className="example-chip rounded-full px-4 text-sm">
           {e}
-        </button>
+        </Button>
       ))}
     </div>
   );
@@ -58,7 +58,7 @@ function HitBody({ hit }: { hit: SearchHit }) {
   );
 }
 
-const cardCls = "flex min-h-11 w-full items-center gap-3 rounded-xl border border-border p-3 text-left hover:bg-muted";
+const cardCls = "market-card flex min-h-11 w-full items-center justify-start gap-3 whitespace-normal p-4 text-left";
 
 export function SearchResults({ query, onPick }: { query: string; onPick?: (code: string) => void }) {
   const q = useQuery({
@@ -114,7 +114,7 @@ export function SearchResults({ query, onPick }: { query: string; onPick?: (code
         {q.data.map((hit) => (
           <li key={hit.code}>
             {onPick ? (
-              <button type="button" className={cardCls} onClick={() => onPick(hit.code)}><HitBody hit={hit} /></button>
+              <Button variant="outline" className={cardCls} onClick={() => onPick(hit.code)}><HitBody hit={hit} /></Button>
             ) : (
               <Link to="/product/$barcode" params={{ barcode: hit.code }} className={cardCls}><HitBody hit={hit} /></Link>
             )}

@@ -59,6 +59,10 @@ export function basisLabel(quantity?: string) {
   return isLiquid(quantity) ? "Per 100 ml" : "Per 100 g";
 }
 
+export function comparisonBasisLabel(a?: string, b?: string) {
+  return isLiquid(a) && isLiquid(b) ? "Per 100 ml" : "Per 100 g";
+}
+
 /** Returns which side holds the larger value, or null when not comparable. */
 export function larger(a: number | null, b: number | null): "a" | "b" | null {
   if (a === null || b === null || a === b) return null;

@@ -3,13 +3,14 @@ import type { GlossaryEntry } from "@/data/glossary";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Drawer, DrawerContent, DrawerTitle, DrawerDescription } from "@/components/ui/drawer";
+import { Button } from "@/components/ui/button";
 
 function Body({ entry, onClose, Title, Desc }: { entry: GlossaryEntry; onClose: () => void; Title: typeof DialogTitle; Desc: typeof DialogDescription }) {
   return (
     <div className="relative space-y-4 p-1">
-      <button type="button" aria-label="Close explanation" onClick={onClose} className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-full hover:bg-muted">
+      <Button variant="ghost" size="icon" aria-label="Close explanation" onClick={onClose} className="absolute right-0 top-0">
         <X className="h-5 w-5" />
-      </button>
+      </Button>
       <div className="pr-12">
         <Title className="text-xl font-bold">{entry.name}</Title>
         <span className="mt-2 inline-block rounded-full bg-muted px-3 py-1 text-xs font-medium">{entry.category}</span>
@@ -33,14 +34,14 @@ export function GlossaryCard({ entry, onClose }: { entry: GlossaryEntry | null; 
   if (mobile)
     return (
       <Drawer open={open} onOpenChange={(o) => !o && onClose()}>
-        <DrawerContent className="px-5 pb-8 pt-2">
+        <DrawerContent data-category={entry?.category} className="glossary-panel category-label px-5 pb-8 pt-2">
           {entry && <Body entry={entry} onClose={onClose} Title={DrawerTitle as typeof DialogTitle} Desc={DrawerDescription as typeof DialogDescription} />}
         </DrawerContent>
       </Drawer>
     );
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="[&>button:last-child]:hidden">
+      <DialogContent data-category={entry?.category} className="glossary-panel category-label [&>button:last-child]:hidden">
         {entry && <Body entry={entry} onClose={onClose} Title={DialogTitle} Desc={DialogDescription} />}
       </DialogContent>
     </Dialog>
