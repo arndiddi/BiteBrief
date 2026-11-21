@@ -110,18 +110,18 @@
   --category-acid-ink: oklch(0.380290025 0.098147433 46.2206944);
   --category-acidity-regulator: oklch(0.952716736 0.079228105 95.9390776);
   --category-acidity-regulator-ink: oklch(0.406359062 0.083058945 88.0939704);
-  --category-color: oklch(0.921366904 0.046322834 352.3063751);
-  --category-color-ink: oklch(0.358599450 0.126438300 355.0115871);
+  --category-color: oklch(0.920 0.060 320.0);
+  --category-color-ink: oklch(0.360 0.130 320.0);
   --category-emulsifier: oklch(0.938968639 0.058678181 123.1648094);
   --category-emulsifier-ink: oklch(0.368246660 0.084128732 127.1502681);
   --category-fiber: oklch(0.924657089 0.026755767 74.7514369);
   --category-fiber-ink: oklch(0.345104564 0.044915352 62.7380555);
-  --category-flavor: oklch(0.931620069 0.048148798 67.1774603);
-  --category-flavor-ink: oklch(0.401929417 0.089534281 58.3267587);
+  --category-flavor: oklch(0.930 0.050 185.0);
+  --category-flavor-ink: oklch(0.370 0.075 190.0);
   --category-flavor-enhancer: oklch(0.907714606 0.041814005 48.2378313);
   --category-flavor-enhancer-ink: oklch(0.345866413 0.087074674 38.1232203);
-  --category-leavening-agent: oklch(0.943261507 0.016934546 196.8698483);
-  --category-leavening-agent-ink: oklch(0.359001580 0.050026956 195.1555098);
+  --category-leavening-agent: oklch(0.935 0.035 222.0);
+  --category-leavening-agent-ink: oklch(0.360 0.080 228.0);
   --category-preservative: oklch(0.917032153 0.045273872 296.5981537);
   --category-preservative-ink: oklch(0.359588713 0.137849691 286.2914745);
   --category-protein: oklch(0.914218329 0.017361535 84.5884201);
@@ -186,3 +186,7 @@ li.category-label { border-radius: 999px; font-size: 0.75rem; font-weight: 600; 
 [data-category="Culture"] { --category-bg: var(--category-culture); --category-ink: var(--category-culture-ink); }
 [data-category="Sweetener"] { --category-bg: var(--category-sweetener); --category-ink: var(--category-sweetener-ink); }
 [data-category="Thickener"] { --category-bg: var(--category-thickener); --category-ink: var(--category-thickener-ink); }
+
+/* Hide the Lovable hosting badge on the published site. */
+#lovable-badge,
+aside:has(> a[href*="utm_source=lovable-badge"]) { display: none !important; }
