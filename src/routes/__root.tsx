@@ -15,6 +15,8 @@ import { Shell } from "@/components/bb/Shell";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+// Loaded early so the browser install prompt is caught before any page mounts.
+import "../lib/install";
 
 function NotFoundComponent() {
   return (

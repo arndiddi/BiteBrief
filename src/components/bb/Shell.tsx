@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { hasPreviousPage } from "@/lib/back-navigation";
+import { GetApp } from "@/components/bb/GetApp";
 
 export function Shell({ children, tagline = false, back = false }: { children: ReactNode; tagline?: boolean; back?: boolean }) {
   return (
@@ -20,6 +21,7 @@ export function Shell({ children, tagline = false, back = false }: { children: R
             </Link>
             {tagline && <p className="text-sm text-muted-foreground">Food labels, in plain English</p>}
           </div>
+          <GetApp />
         </div>
       </header>
       <main className="mx-auto w-full max-w-[680px] flex-1 px-5 py-7">{children}</main>
