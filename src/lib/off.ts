@@ -76,11 +76,22 @@ async function getJson(url: string) {
   }
 }
 
-/** Search a licious returns brands as a list like ["xx:Chobani"]. */
-function cleanBrands(b: unknown): string | undefined {
+/** Brands may come as "the-greek-gods" or "xx:Chobani". Turn lowercase tags into readable names. */
+function prettyBrand(name: string) {
+  const n = name.replace(/^[a-z]{2}:/, "").trim();
+  if (n !== n.toLowerCase()) return n; // already has capitals, keep as written
+  return n
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+}
+
+export function cleanBrands(b: unknown): string | undefined {
   const list = Array.isArray(b) ? b : typeof b === "string" ? b.split(",") : [];
-  const names = list.map((x) => String(x).replace(/^[a-z]{2}:/, "").trim()).filter(Boolean);
-  return names.length ? Array.from(new Set(names)).join(", ") : undefined;
+  const names = list.map((x) => prettyBrand(String(x))).filter(Boolean);
+  const seen = new Set<string>();
+  const unique = names.filter((n) => (seen.has(n.toLowerCase()) ? false : (seen.add(n.toLowerCase()), true)));
+  return unique.length ? unique.join(", ") : undefined;
 }
 
 const SEARCH_FIELDS = "code,product_name,product_name_en,brands,quantity,image_front_small_url";
@@ -103,7 +114,7 @@ async function searchOld(q: string): Promise<SearchHit[]> {
 
 export async function searchProducts(query: string): Promise<SearchHit[]> {
   const q = query.trim().toLowerCase();
-  const key = `bb:v3:search:${q}`;
+  const key = `bb:v4:search:${q}`;
   const cached = readCache<SearchHit[]>(key);
   if (cached) return cached;
   let raw: SearchHit[];
@@ -125,13 +136,15 @@ export async function searchProducts(query: string): Promise<SearchHit[]> {
 }
 
 export async function getProduct(barcode: string): Promise<Product> {
-  const key = `bb:v2:product:${barcode}`;
+  const key = `bb:v4:product:${barcode}`;
   const cached = readCache<Product>(key);
   if (cached) return cached;
   const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}.json?fields=code,product_name,product_name_en,brands,quantity,image_front_url,serving_size,serving_quantity,nutriments,ingredients_text_en,ingredients_text,allergens_tags`;
   const data = await getJson(url);
   if (data.status === 0 || !data.product) throw new OffError("notfound");
-  const p: Product = { ...data.product, code: data.product.code ?? barcode };
+  const { brands, ...rest } = data.product as Product;
+  const b = cleanBrands(brands);
+  const p: Product = { ...rest, ...(b ? { brands: b } : {}), code: rest.code ?? barcode };
   writeCache(key, p);
   return p;
 }
