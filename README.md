@@ -2,19 +2,17 @@
 
 **Food labels, in plain English.**
 
-BiteBrief is a phone first web app that helps you understand packaged food labels. Search for a product, see its nutrition and ingredients explained clearly, and compare two products side by side on the same basis.
+BiteBrief is a web app that helps you understand packaged food labels. It works in any browser on your phone or computer, and you can add it to your phone's Home Screen like an app. Search for a product, see its nutrition and ingredients explained clearly, and compare two products side by side on the same basis.
 
 BiteBrief explains. It never judges. There are no scores, no grades, and no health claims.
 
 **Live app:** https://bitebrief.lovable.app
 
-**Code:** https://github.com/arndiddi/BiteBrief
-
 ## Why I built it
 
 Ingredient lists are full of words most people cannot place, like tripotassium phosphate or mixed tocopherols. Comparing two products is also harder than it looks, because each label uses its own serving size. Popular food apps answer both problems with a score that tells you whether a food is good or bad. I wanted to test a different idea: give people plain facts and let them decide.
 
-I built BiteBrief as a one day product management project, run like a real product: PRD, wireframes, build, user testing, launch, and a case study.
+I approached BiteBrief from a product management perspective and ran it like a real product: a PRD with a clear problem, target user, and riskiest assumptions; wireframes; a scoped MVP with extras pushed to version 2; user testing; launch; iteration based on what testers found; and a case study.
 
 ## What it does
 
@@ -56,7 +54,7 @@ BiteBrief is informational only. It is not medical or dietary advice.
 ## Built with
 
 * React, TypeScript, TanStack Start, Tailwind CSS, shadcn/ui
-* Built with [Lovable](https://lovable.dev), with follow up changes made directly in GitHub
+* Built with Lovable, with follow up changes made directly in GitHub
 * No backend, database, or login. The browser talks to Open Food Facts directly, and results are cached for the session.
 * A small service worker caches the app itself so it can be installed. It never caches food data.
 
@@ -78,7 +76,3 @@ Ideas for version 2:
 * USDA FoodData Central as a second data source
 * History, favorites, and notes, with folders such as Gym
 * A timed test comparing BiteBrief with reading labels by hand
-
-## Author
-
-Arnav Diddi, MS Product Management student at Northeastern University. [GitHub](https://github.com/arndiddi)
