@@ -8,6 +8,8 @@ BiteBrief explains. It never judges. There are no scores, no grades, and no heal
 
 **Live app:** https://bitebrief.lovable.app
 
+**Code:** https://github.com/arndiddi/BiteBrief
+
 ## Why I built it
 
 Ingredient lists are full of words most people cannot place, like tripotassium phosphate or mixed tocopherols. Comparing two products is also harder than it looks, because each label uses its own serving size. Popular food apps answer both problems with a score that tells you whether a food is good or bad. I wanted to test a different idea: give people plain facts and let them decide.
