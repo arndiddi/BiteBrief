@@ -84,8 +84,8 @@ export function SearchResults({ query, onPick }: { query: string; onPick?: (code
             <Button onClick={() => q.refetch()} className="h-11">Try again</Button>
           </StateBox>
         ) : (
-          <StateBox title="Could not reach the food database">
-            <p>Check your connection and try again.</p>
+          <StateBox title="The food database did not answer">
+            <p>It may be busy for a moment. Try again in a few seconds. If it keeps happening, check your connection.</p>
             <Button onClick={() => q.refetch()} className="h-11">Try again</Button>
           </StateBox>
         )}

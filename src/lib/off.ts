@@ -43,11 +43,14 @@ function writeCache(key: string, v: unknown) {
   }
 }
 
-async function getJson(url: string) {
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function getJsonOnce(url: string) {
   let res: Response;
   try {
     res = await fetch(url);
   } catch {
+    // A busy Open Food Facts server often answers without CORS headers, which the browser reports as a network error.
     throw new OffError("network");
   }
   if (res.status === 429) throw new OffError("rate");
@@ -60,15 +63,63 @@ async function getJson(url: string) {
   }
 }
 
+/** One quiet retry for a busy server. Never retries after 429 or 404. */
+async function getJson(url: string) {
+  try {
+    return await getJsonOnce(url);
+  } catch (e) {
+    if (e instanceof OffError && (e.kind === "network" || e.kind === "http")) {
+      await wait(800);
+      return getJsonOnce(url);
+    }
+    throw e;
+  }
+}
+
+/** Search a licious returns brands as a list like ["xx:Chobani"]. */
+function cleanBrands(b: unknown): string | undefined {
+  const list = Array.isArray(b) ? b : typeof b === "string" ? b.split(",") : [];
+  const names = list.map((x) => String(x).replace(/^[a-z]{2}:/, "").trim()).filter(Boolean);
+  return names.length ? Array.from(new Set(names)).join(", ") : undefined;
+}
+
+const SEARCH_FIELDS = "code,product_name,product_name_en,brands,quantity,image_front_small_url";
+
+// Primary: Open Food Facts' search service, built for apps and much more reliable.
+async function searchNew(q: string): Promise<SearchHit[]> {
+  const query = `${q} countries:"en:united-states"`;
+  const url = `https://search.openfoodfacts.org/search?q=${encodeURIComponent(query)}&langs=en&page_size=20&fields=${SEARCH_FIELDS}`;
+  const data = await getJson(url);
+  if (!Array.isArray(data?.hits)) throw new OffError("http");
+  return data.hits;
+}
+
+// Fallback: the older search page, which can refuse anonymous visitors when busy.
+async function searchOld(q: string): Promise<SearchHit[]> {
+  const url = `https://us.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&lc=en&page_size=20&fields=${SEARCH_FIELDS}`;
+  const data = await getJsonOnce(url);
+  return data.products ?? [];
+}
+
 export async function searchProducts(query: string): Promise<SearchHit[]> {
   const q = query.trim().toLowerCase();
-  const key = `bb:v2:search:${q}`;
+  const key = `bb:v3:search:${q}`;
   const cached = readCache<SearchHit[]>(key);
   if (cached) return cached;
-  // The us. host returns only products sold in the United States; lc=en asks for English text.
-  const url = `https://us.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&lc=en&page_size=20&fields=code,product_name,product_name_en,brands,quantity,image_front_small_url`;
-  const data = await getJson(url);
-  const hits: SearchHit[] = (data.products ?? []).filter((p: SearchHit) => p.code);
+  let raw: SearchHit[];
+  try {
+    raw = await searchNew(q);
+  } catch (e) {
+    if (e instanceof OffError && e.kind === "rate") throw e;
+    raw = await searchOld(q);
+  }
+  const hits: SearchHit[] = raw
+    .filter((p) => p.code)
+    .map((p) => {
+      const { brands, ...rest } = p;
+      const b = cleanBrands(brands);
+      return b ? { ...rest, brands: b } : rest;
+    });
   writeCache(key, hits);
   return hits;
 }

@@ -60,8 +60,8 @@ function ProductError({ error, barcode, retry }: { error: Error; barcode: string
       </StateBox>
     );
   return (
-    <StateBox title="Could not reach the food database">
-      <p>Check your connection and try again.</p>
+    <StateBox title="The food database did not answer">
+      <p>It may be busy for a moment. Try again in a few seconds. If it keeps happening, check your connection.</p>
       <Button className="h-11" onClick={retry}>Try again</Button>
     </StateBox>
   );
