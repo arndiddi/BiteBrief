@@ -9,7 +9,7 @@ export function Shell({ children, tagline = false, back = false }: { children: R
   return (
     <div className="flex min-h-screen w-full flex-col">
       <header className="market-header">
-        <div className="mx-auto flex w-full max-w-[680px] items-center gap-3 px-5 py-5">
+        <div className="mx-auto flex w-full max-w-[680px] items-center gap-3 px-5 py-5 max-[379px]:gap-2">
           {back && <Button variant="ghost" size="icon" aria-label="Back" title="Back" onClick={() => {
             const index: unknown = window.history.state?.__TSR_index;
             if (hasPreviousPage(window.history.length, typeof index === "number" ? index : 0, document.referrer)) window.history.back();
@@ -21,7 +21,7 @@ export function Shell({ children, tagline = false, back = false }: { children: R
             </Link>
             {tagline && <p className="text-sm text-muted-foreground">Food labels, in plain English</p>}
           </div>
-          <div className="ml-auto flex shrink-0 items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2 max-[379px]:gap-1">
             <GetApp />
             <Button asChild variant="outline">
               <Link to="/saved" activeProps={{ "aria-current": "page", className: "bg-foreground text-card" }}><Bookmark aria-hidden /><span className="max-[379px]:sr-only">Saved</span></Link>
