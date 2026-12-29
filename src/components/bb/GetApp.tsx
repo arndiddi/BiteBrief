@@ -17,9 +17,9 @@ function Steps({ ios, onClose, Title, Desc }: { ios: boolean; onClose: () => voi
         <div className="space-y-3 text-sm text-foreground">
           {ios ? (
             <ol className="list-decimal space-y-2 pl-5">
-              <li>Open this page in Safari.</li>
+              <li>Open this page in a browser.</li>
               <li>
-                Tap the Share button <Share aria-label="Share icon" className="inline h-4 w-4 align-text-bottom" /> at the bottom of the screen.
+                Tap the Share button <Share aria-label="Share icon" className="inline h-4 w-4 align-text-bottom" />.
               </li>
               <li>Scroll down, tap <span className="font-semibold">Add to Home Screen</span>, then tap <span className="font-semibold">Add</span>.</li>
             </ol>
