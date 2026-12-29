@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { Bookmark, BookmarkCheck, Check, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useInstall } from "@/lib/install";
 import type { Product } from "@/lib/off";
 import { addFolder, FOLDER_NAME_LIMIT, NOTE_LIMIT, saveFood, setNote, toggleFolder, unsaveFood, useSaved, type SavedFood } from "@/lib/saved";
 import { Confirm } from "./Confirm";
@@ -19,6 +20,17 @@ export function SaveButton({ product }: { product: Product }) {
     <Confirm title="Remove this saved food?" text="Its note and folder choices will be deleted from this device." action="Remove" onConfirm={() => unsaveFood(product.code)}>
       <Button variant="secondary" className={cls}>{label}</Button>
     </Confirm>
+  );
+}
+
+/** Tells people where their saved foods live. */
+export function SaveNotice() {
+  const { mode } = useInstall();
+  return (
+    <p className="text-xs leading-relaxed text-muted-foreground">
+      Saves to this device only.
+      {mode === "ios" && " To keep your list long term, add BiteBrief to your Home Screen and save there. This browser may clear it after about a week without a visit."}
+    </p>
   );
 }
 

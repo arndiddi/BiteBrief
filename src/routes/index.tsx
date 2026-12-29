@@ -37,7 +37,7 @@ function SearchPage() {
         <SearchResults query={q} />
       ) : (
         <>
-          <ExampleChips onPick={run} />
+          <ExampleChips onPick={run} onProduct={open} />
           <RecentFoods title="Recently viewed" source="history" />
         </>
       )}

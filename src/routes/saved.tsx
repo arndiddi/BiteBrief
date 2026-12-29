@@ -34,7 +34,7 @@ function SavedPage() {
       <Segmented label="Show" value={tab} onChange={setTab} options={[{ value: "saved", label: "Saved" }, { value: "history", label: "History" }]} />
       <div className="mt-5">{tab === "saved" ? <SavedTab /> : <HistoryTab />}</div>
       <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-        Kept only on this device, in this browser. Clearing your browser data removes it. On iPhone, Safari can also clear it after about a week without a visit, so add BiteBrief to your Home Screen first and save your foods there.
+        Your list is saved on this device and is still here when you come back. Clearing your browser data removes it. On iPhone, Safari may also clear it after about a week without a visit. The Home Screen app keeps its own separate list and is the best place to save.
       </p>
     </Shell>
   );

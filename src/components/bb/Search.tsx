@@ -10,7 +10,9 @@ import { matchFoods, useSaved } from "@/lib/saved";
 import { ScanButton } from "./Scan";
 import { StateBox, Thumb } from "./Shell";
 
-export const EXAMPLES = ["Cheerios", "Greek yogurt", "Protein powder"];
+type Example = { label: string; code?: string };
+/** An example with a code opens that product. Its numbers were checked against USDA's record for the same barcode. */
+export const EXAMPLES: Example[] = [{ label: "KIND bar", code: "0602652270291" }, { label: "Greek yogurt" }, { label: "Protein powder" }];
 
 const PAUSE_MS = 400;
 
@@ -103,7 +105,7 @@ export function SearchForm({ initial, onSubmit, onProduct }: { initial: string; 
                 close();
               }
             }}
-            placeholder="Try Cheerios or Greek yogurt"
+            placeholder="Try Greek yogurt"
             className="market-input h-12 min-w-0 flex-1 text-base"
             aria-describedby={`${id}-help`}
           />
@@ -141,12 +143,12 @@ export function SearchForm({ initial, onSubmit, onProduct }: { initial: string; 
   );
 }
 
-export function ExampleChips({ onPick }: { onPick: (q: string) => void }) {
+export function ExampleChips({ onPick, onProduct }: { onPick: (q: string) => void; onProduct: (code: string) => void }) {
   return (
     <div className="mt-5 flex flex-wrap gap-2">
       {EXAMPLES.map((e) => (
-        <Button key={e} variant="outline" onClick={() => onPick(e)} className="example-chip rounded-full px-4 text-sm">
-          {e}
+        <Button key={e.label} variant="outline" onClick={() => (e.code ? onProduct(e.code) : onPick(e.label))} className="example-chip rounded-full px-4 text-sm">
+          {e.label}
         </Button>
       ))}
     </div>

@@ -68,7 +68,7 @@ function ComparePage() {
           </div>
           <SearchForm initial={query} onSubmit={setQuery} onProduct={pick} />
           {query ? <SearchResults query={query} onPick={pick} /> : <>
-            <ExampleChips onPick={setQuery} />
+            <ExampleChips onPick={setQuery} onProduct={pick} />
             <RecentFoods title="From this device" source="all" onPick={pick} />
           </>}
         </section>

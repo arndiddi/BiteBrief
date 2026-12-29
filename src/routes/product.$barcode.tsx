@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SaveButton, SavedDetails } from "@/components/bb/SaveFood";
+import { SaveButton, SavedDetails, SaveNotice } from "@/components/bb/SaveFood";
 import { Ingredients } from "@/components/bb/Ingredients";
 import { useProduct } from "@/hooks/use-product";
 import { NutritionTable } from "@/components/bb/NutritionTable";
@@ -91,6 +91,7 @@ function ProductBody({ product, barcode }: { product: Product; barcode: string }
         {sub && <p className="text-muted-foreground">{sub}</p>}
         <p className="text-sm">{product.serving_size ? <>Serving size: {product.serving_size}</> : <Missing>Serving size not available from source</Missing>}</p>
         <SaveButton product={product} />
+        <SaveNotice />
         <Button asChild variant="outline" className="h-12 w-full text-base">
           <Link to="/compare" search={{ a: barcode, b: undefined }}>Compare with another product</Link>
         </Button>
