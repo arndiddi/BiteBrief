@@ -3,6 +3,7 @@ import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { useEffect } from "react";
 import { z } from "zod";
 import { Shell } from "@/components/bb/Shell";
+import { PhoneCode } from "@/components/bb/PhoneCode";
 import { RecentFoods } from "@/components/bb/FoodList";
 import { ExampleChips, SearchForm, SearchResults } from "@/components/bb/Search";
 import { rememberQuery } from "@/lib/off";
@@ -39,6 +40,7 @@ function SearchPage() {
         <>
           <ExampleChips onPick={run} onProduct={open} />
           <RecentFoods title="Recently viewed" source="history" />
+          <PhoneCode />
         </>
       )}
     </Shell>

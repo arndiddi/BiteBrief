@@ -162,6 +162,8 @@
 .suggestion-list { background: var(--card); border: 2px solid var(--foreground); border-radius: var(--radius); box-shadow: var(--shadow-hard); max-height: 60dvh; overflow-y: auto; }
 .scan-view { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--foreground); border: 2px solid var(--foreground); border-radius: var(--radius); }
 .scan-frame { position: absolute; inset: 27% 11%; border: 3px solid var(--card); border-radius: 0.75rem; pointer-events: none; }
+.phone-code { display: none; }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) { .phone-code { display: flex; } }
 .note-input { background: var(--card); border: 2px solid var(--foreground); border-radius: 0.875rem; }
 .ingredient-text { line-height: 2.8; overflow-wrap: anywhere; }
 .category-label { background: var(--category-bg, var(--secondary)); color: var(--category-ink, var(--foreground)); }
