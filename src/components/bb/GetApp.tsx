@@ -51,9 +51,8 @@ export function GetApp() {
 
   return (
     <>
-      <Button variant="outline" onClick={onClick} className="mt-8">
-        <Download aria-hidden className="h-4 w-4" />
-        Get the app
+      <Button variant="outline" size="icon" onClick={onClick} aria-label="Get the app" title="Get the app">
+        <Download aria-hidden />
       </Button>
       {mobile ? (
         <Drawer open={open} onOpenChange={setOpen}>

@@ -22,7 +22,7 @@ I approached BiteBrief from a product management perspective and ran it like a r
 * **Read a product.** Nutrition per 100 g (or 100 ml for drinks) with a per serving toggle, the full ingredient list, and allergens.
 * **Understand ingredients.** Known additives show as colored pills grouped by category. Tap one to see what it is, why it is used, and other names it goes by.
 * **Compare two products.** Side by side on the same basis. The larger value in each row is highlighted, with a note that highlighted means more of this nutrient, not better or worse.
-* **Install it.** A Get the app button adds BiteBrief to your Home Screen on iPhone or Android, where it opens full screen like an app.
+* **Install it.** A Get the app button in the top bar adds BiteBrief to your Home Screen on iPhone or Android, where it opens full screen like an app.
 
 ## Product decisions
 
