@@ -1,13 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { SaveButton, SavedDetails } from "@/components/bb/SaveFood";
 import { Ingredients } from "@/components/bb/Ingredients";
 import { useProduct } from "@/hooks/use-product";
 import { NutritionTable } from "@/components/bb/NutritionTable";
 import { Missing, Segmented, Shell, StateBox, Thumb } from "@/components/bb/Shell";
 import { basisLabel, hasAnyNutrition, type Basis } from "@/lib/nutrition";
 import { nameOf, OffError, type Product } from "@/lib/off";
+import { recordView } from "@/lib/saved";
 
 export const Route = createFileRoute("/product/$barcode")({
   head: ({ params }) => ({
@@ -51,7 +53,14 @@ function NoNutrition({ barcode }: { barcode: string }) {
 
 function ProductError({ error, barcode, retry }: { error: Error; barcode: string; retry: () => void }) {
   const kind = error instanceof OffError ? error.kind : "network";
-  if (kind === "notfound") return <NoNutrition barcode={barcode} />;
+  if (kind === "notfound")
+    return (
+      <StateBox title="This product is not in the food database yet">
+        <p>The food database is built by volunteers, so some products are missing. Barcode: {barcode}</p>
+        <Button asChild><Link to="/" search={{ q: undefined }}>Search by name</Link></Button>
+        <a className="flex min-h-11 items-center text-link underline" href={`https://world.openfoodfacts.org/product/${barcode}`} target="_blank" rel="noreferrer">Add it on Open Food Facts</a>
+      </StateBox>
+    );
   if (kind === "rate")
     return (
       <StateBox title="The food database is busy right now">
@@ -69,6 +78,7 @@ function ProductError({ error, barcode, retry }: { error: Error; barcode: string
 
 function ProductBody({ product, barcode }: { product: Product; barcode: string }) {
   const [basis, setBasis] = useState<Basis>("100g");
+  useEffect(() => recordView(product), [product]);
   const per = basisLabel(product.quantity);
   const sub = [product.brands, product.quantity].filter(Boolean).join(" · ");
   const allergens = (product.allergens_tags ?? []).map((t) => t.replace(/^en:/, "")).map((t) => t.charAt(0).toUpperCase() + t.slice(1).replace(/-/g, " "));
@@ -80,10 +90,13 @@ function ProductBody({ product, barcode }: { product: Product; barcode: string }
         <h1 className="text-2xl font-bold leading-tight">{nameOf(product) || <Missing>Name not available from source</Missing>}</h1>
         {sub && <p className="text-muted-foreground">{sub}</p>}
         <p className="text-sm">{product.serving_size ? <>Serving size: {product.serving_size}</> : <Missing>Serving size not available from source</Missing>}</p>
+        <SaveButton product={product} />
         <Button asChild variant="outline" className="h-12 w-full text-base">
           <Link to="/compare" search={{ a: barcode, b: undefined }}>Compare with another product</Link>
         </Button>
       </section>
+
+      <SavedDetails code={product.code} />
 
       <section aria-labelledby="nut">
         <h2 id="nut" className="mb-3 text-xl font-bold">Nutrition</h2>

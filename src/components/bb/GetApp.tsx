@@ -51,7 +51,7 @@ export function GetApp() {
 
   return (
     <>
-      <Button variant="outline" onClick={onClick} className="ml-auto min-h-11 rounded-full border-2 border-foreground bg-card px-4 font-semibold">
+      <Button variant="outline" onClick={onClick} className="mt-8">
         <Download aria-hidden className="h-4 w-4" />
         Get the app
       </Button>

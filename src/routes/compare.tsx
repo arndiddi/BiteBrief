@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SearchForm, SearchResults, ExampleChips } from "@/components/bb/Search";
+import { RecentFoods } from "@/components/bb/FoodList";
 import { Ingredients } from "@/components/bb/Ingredients";
 import { Segmented, Shell, Thumb } from "@/components/bb/Shell";
 import { NUTRIENTS, getNutrient, larger, comparisonBasisLabel, type Basis } from "@/lib/nutrition";
@@ -65,8 +66,11 @@ function ComparePage() {
             <h2 className="font-semibold">Choose Product {picking.toUpperCase()}</h2>
             <Button variant="ghost" onClick={() => { setPicking(null); setQuery(""); }}>Cancel</Button>
           </div>
-          <SearchForm initial={query} onSubmit={setQuery} />
-          {query ? <SearchResults query={query} onPick={pick} /> : <ExampleChips onPick={setQuery} />}
+          <SearchForm initial={query} onSubmit={setQuery} onProduct={pick} />
+          {query ? <SearchResults query={query} onPick={pick} /> : <>
+            <ExampleChips onPick={setQuery} />
+            <RecentFoods title="From this device" source="all" onPick={pick} />
+          </>}
         </section>
       )}
       <div className="mt-7 space-y-4">

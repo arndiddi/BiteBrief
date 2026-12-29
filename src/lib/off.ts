@@ -1,3 +1,5 @@
+import { lookupCodes } from "./barcode";
+
 export type SearchHit = {
   code: string;
   product_name?: string;
@@ -112,6 +114,16 @@ async function searchOld(q: string): Promise<SearchHit[]> {
   return data.products ?? [];
 }
 
+function cleanHits(raw: SearchHit[]): SearchHit[] {
+  return raw
+    .filter((p) => p.code)
+    .map((p) => {
+      const { brands, ...rest } = p;
+      const b = cleanBrands(brands);
+      return b ? { ...rest, brands: b } : rest;
+    });
+}
+
 export async function searchProducts(query: string): Promise<SearchHit[]> {
   const q = query.trim().toLowerCase();
   const key = `bb:v4:search:${q}`;
@@ -124,18 +136,57 @@ export async function searchProducts(query: string): Promise<SearchHit[]> {
     if (e instanceof OffError && e.kind === "rate") throw e;
     raw = await searchOld(q);
   }
-  const hits: SearchHit[] = raw
-    .filter((p) => p.code)
-    .map((p) => {
-      const { brands, ...rest } = p;
-      const b = cleanBrands(brands);
-      return b ? { ...rest, brands: b } : rest;
-    });
+  const hits = cleanHits(raw);
+  writeCache(key, hits);
+  return hits;
+}
+
+export const SUGGEST_MIN_LENGTH = 3;
+const SUGGEST_PER_MINUTE = 6; // of the source's 10 searches a minute, so pressing Search still works
+const suggestTimes: number[] = [];
+
+function takeSuggestTurn(now = Date.now()) {
+  while (suggestTimes.length && now - suggestTimes[0]! >= 60_000) suggestTimes.shift();
+  if (suggestTimes.length >= SUGGEST_PER_MINUTE) return false;
+  suggestTimes.push(now);
+  return true;
+}
+
+/** "greek yog" becomes "greek yog*", so the unfinished last word still matches. */
+export function suggestTerms(query: string) {
+  const words = query.toLowerCase().replace(/[^\p{L}\p{N}'’\s]/gu, " ").trim().split(/\s+/).filter(Boolean);
+  const last = words.at(-1);
+  if (last && /^[\p{L}\p{N}]{2,}$/u.test(last)) words[words.length - 1] = `${last}*`;
+  return words.join(" ");
+}
+
+/** Product suggestions while typing. Throws when the minute's share is used up; callers show nothing rather than an error. */
+export async function suggestProducts(query: string): Promise<SearchHit[]> {
+  const terms = suggestTerms(query);
+  if (terms.length < SUGGEST_MIN_LENGTH) return [];
+  const key = `bb:v4:suggest:${terms}`;
+  const cached = readCache<SearchHit[]>(key);
+  if (cached) return cached;
+  if (!takeSuggestTurn()) throw new OffError("rate");
+  const q = `${terms} countries:"en:united-states"`;
+  const url = `https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&langs=en&page_size=8&fields=${SEARCH_FIELDS}`;
+  const data = await getJsonOnce(url);
+  const hits = cleanHits(Array.isArray(data?.hits) ? data.hits : []).filter((h) => nameOf(h));
   writeCache(key, hits);
   return hits;
 }
 
 export async function getProduct(barcode: string): Promise<Product> {
+  const [first = barcode, ...others] = lookupCodes(barcode);
+  try {
+    return await getProductByCode(first);
+  } catch (e) {
+    if (!(e instanceof OffError) || e.kind !== "notfound" || !others[0]) throw e;
+    return getProductByCode(others[0]);
+  }
+}
+
+async function getProductByCode(barcode: string): Promise<Product> {
   const key = `bb:v4:product:${barcode}`;
   const cached = readCache<Product>(key);
   if (cached) return cached;

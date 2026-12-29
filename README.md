@@ -16,7 +16,9 @@ I approached BiteBrief from a product management perspective and ran it like a r
 
 ## What it does
 
-* **Search** US packaged foods by name or brand.
+* **Search** US packaged foods by name or brand, with suggestions as you type.
+* **Scan a barcode** with your camera, or type the number, to open a product or fill a comparison slot.
+* **Save foods** with a note, sort them into your own folders such as Gym, and see what you viewed recently.
 * **Read a product.** Nutrition per 100 g (or 100 ml for drinks) with a per serving toggle, the full ingredient list, and allergens.
 * **Understand ingredients.** Known additives show as colored pills grouped by category. Tap one to see what it is, why it is used, and other names it goes by.
 * **Compare two products.** Side by side on the same basis. The larger value in each row is highlighted, with a note that highlighted means more of this nutrient, not better or worse.
@@ -32,9 +34,11 @@ I approached BiteBrief from a product management perspective and ran it like a r
 | Hand written glossary of 30 ingredients | Every explanation is sourced and reviewed, never generated |
 | Missing data says "Not available" | The app never invents or estimates a number |
 | English and US products only | Keeps the data and the explanations consistent for version 1 |
-| Search runs only when you press Search | Respects the data source's limit of 10 searches a minute |
+| Suggestions use at most 6 searches a minute | The data source allows 10, so pressing Search still works when suggestions pause |
+| Saved foods stay on the device | No login and nothing to collect. The trade off is no syncing, and the app says so |
+| Camera frames never leave the phone | Barcodes are read in the browser, and only the number is looked up |
 
-## User testing
+## User testing (version 1)
 
 3 people, about 5 minutes each, on their own phones.
 
@@ -55,7 +59,8 @@ BiteBrief is informational only. It is not medical or dietary advice.
 
 * React, TypeScript, TanStack Start, Tailwind CSS, shadcn/ui
 * Built with Lovable, with follow up changes made directly in GitHub
-* No backend, database, or login. The browser talks to Open Food Facts directly, and results are cached for the session.
+* No backend, database, or login. The browser talks to Open Food Facts directly, and results are cached for the session. Saved foods, notes, folders, and history are kept in the browser's own storage.
+* Barcodes are read on the device with zxing-wasm.
 * A small service worker caches the app itself so it can be installed. It never caches food data.
 
 ## Run it locally
@@ -69,10 +74,5 @@ Run the tests with `bun run test`.
 
 ## What is next
 
-Ideas for version 2:
-
-* Barcode scanning
-* Search as you type
-* USDA FoodData Central as a second data source
-* History, favorites, and notes, with folders such as Gym
+* USDA FoodData Central as a second data source, to fill gaps such as missing carbohydrates
 * A timed test comparing BiteBrief with reading labels by hand

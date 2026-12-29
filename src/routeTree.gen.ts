@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CompareRouteImport } from './routes/compare'
+import { Route as SavedRouteImport } from './routes/saved'
 import { Route as ProductBarcodeRouteImport } from './routes/product.$barcode'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const CompareRoute = CompareRouteImport.update({
   path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductBarcodeRoute = ProductBarcodeRouteImport.update({
   id: '/product/$barcode',
   path: '/product/$barcode',
@@ -32,30 +38,34 @@ const ProductBarcodeRoute = ProductBarcodeRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/compare': typeof CompareRoute
+  '/saved': typeof SavedRoute
   '/product/$barcode': typeof ProductBarcodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/compare': typeof CompareRoute
+  '/saved': typeof SavedRoute
   '/product/$barcode': typeof ProductBarcodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/compare': typeof CompareRoute
+  '/saved': typeof SavedRoute
   '/product/$barcode': typeof ProductBarcodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/compare' | '/product/$barcode'
+  fullPaths: '/' | '/compare' | '/saved' | '/product/$barcode'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/compare' | '/product/$barcode'
-  id: '__root__' | '/' | '/compare' | '/product/$barcode'
+  to: '/' | '/compare' | '/saved' | '/product/$barcode'
+  id: '__root__' | '/' | '/compare' | '/saved' | '/product/$barcode'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CompareRoute: typeof CompareRoute
+  SavedRoute: typeof SavedRoute
   ProductBarcodeRoute: typeof ProductBarcodeRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$barcode': {
       id: '/product/$barcode'
       path: '/product/$barcode'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CompareRoute: CompareRoute,
+  SavedRoute: SavedRoute,
   ProductBarcodeRoute: ProductBarcodeRoute,
 }
 export const routeTree = rootRouteImport
